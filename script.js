@@ -1128,142 +1128,156 @@ if (page === 'quiz') initQuiz();
 if (page === 'builder') initBuilder();
 if (page === 'gallery') initGallery();
 
- });
-/* ===== 🛡️ لوحة تحكم المطور الاحترافية (V2) ===== */
-const ADMIN_PASS = "omar2026"; // 👈 كلمة السر الخاصة بك
-const BANNED_WORDS = ["مياو", "قطط", "فتسك", "بستك", "كلب", "حمار"]; // 👈 كلمات مرفوضة تلقائياً
-let isAdmin = sessionStorage.getItem('od_is_admin') === '1';
-let isSiteLocked = false;
-let siteAnnouncement = "";
 
-// 1. مراقبة إعدادات المطور من Firestore لايف
-if (typeof isLive !== 'undefined' && isLive && db) {
-  db.collection('stats').doc('control').onSnapshot(snap => {
-    const data = snap.exists ? snap.data() : {};
-    isSiteLocked = !!data.locked;
-    siteAnnouncement = data.announcement || "";
-    updateAdminEffects();
-  });
-}
+/* =========================================================================
+   🛡️ لوحة تحكم المطور المستقلة (آمنة 100% ولا تتعارض مع أي كود)
+   ========================================================================= */
+(function() {
+  const ADMIN_PASS = "omar2026"; // 👈 كلمة السر الخاصة بك
+  const BANNED_WORDS = ["مياو", "قطط", "فتسك", "بستك", "كلب", "حمار"];
+  let isAdmin = sessionStorage.getItem('od_is_admin') === '1';
+  let isSiteLocked = false;
+  let siteAnnouncement = "";
 
-function updateAdminEffects() {
-  // إظهار أو إخفاء شريط الإعلان العاجل
-  let banner = document.getElementById('adminAnnouncementBanner');
-  if (siteAnnouncement) {
-    if (!banner) {
-      banner = document.createElement('div');
-      banner.id = 'adminAnnouncementBanner';
-      banner.style.cssText = 'background:linear-gradient(90deg,#ff4757,#ff6b81);color:#fff;text-align:center;padding:10px 15px;font-weight:bold;font-size:0.95rem;position:sticky;top:0;z-index:9999;box-shadow:0 2px 10px rgba(0,0,0,0.3);';
-      document.body.prepend(banner);
-    }
-    banner.textContent = "📢 تنبيه من المنظم: " + siteAnnouncement;
-  } else if (banner) {
-    banner.remove();
-  }
-
-  // تطبيق قفل التسجيل على الطلاب
-  const pill = document.getElementById('userPill');
-  const form = document.getElementById('bringForm');
-  const wForm = document.getElementById('welcomeForm');
-  if (isSiteLocked && !isAdmin) {
-    if (pill) pill.style.display = 'none';
-    if (form) form.innerHTML = '<div style="padding:15px;text-align:center;color:#ff6b6b;font-weight:bold;">🔒 تم إغلاق التسجيل والتعديل بواسطة المطور!</div>';
-    if (wForm) wForm.innerHTML = '<p style="text-align:center;color:#ff6b6b;font-weight:bold;padding:20px;">🔒 التسجيل مقفول حالياً، تقدر تتفرج على الموقع فقط.</p>';
-  }
-}
-
-// 2. فلتر منع الكلمات السخيفة قبل الإرسال
-document.addEventListener('submit', e => {
-  if (isAdmin) return;
-  const inputs = e.target.querySelectorAll('input[type="text"], input:not([type])');
-  for (const inp of inputs) {
-    const val = inp.value.toLowerCase();
-    if (BANNED_WORDS.some(w => val.includes(w))) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      alert("🚫 عذراً، هذا الاسم أو النص غير مسموح به! اكتب اسمك الحقيقي.");
-      return false;
+  // 1. مراقبة إعدادات المطور من Firestore
+  function initAdminListener() {
+    if (typeof isLive !== 'undefined' && isLive && typeof db !== 'undefined' && db) {
+      db.collection('stats').doc('control').onSnapshot(snap => {
+        const data = snap.exists ? snap.data() : {};
+        isSiteLocked = !!data.locked;
+        siteAnnouncement = data.announcement || "";
+        applyAdminUI();
+      });
     }
   }
-}, true);
 
-// 3. زر المطور العائم والقائمة الكاملة
-setTimeout(() => {
-  const adminBtn = document.createElement('button');
-  adminBtn.innerHTML = isAdmin ? '🛡️ لوحة المطور' : '🛡️';
-  adminBtn.style.cssText = 'position:fixed;bottom:20px;left:20px;z-index:99999;background:#ff4757;color:#fff;border:none;border-radius:50px;padding:12px 18px;font-family:inherit;font-weight:bold;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,0.4);';
-  
-  adminBtn.onclick = async () => {
-    if (!isAdmin) {
-      const pass = prompt("🔐 أدخل كلمة سر المطور:");
-      if (pass === ADMIN_PASS) {
-        sessionStorage.setItem('od_is_admin', '1');
+  function applyAdminUI() {
+    // شريط الإعلان العاجل
+    let banner = document.getElementById('adminAnnouncementBanner');
+    if (siteAnnouncement) {
+      if (!banner) {
+        banner = document.createElement('div');
+        banner.id = 'adminAnnouncementBanner';
+        banner.style.cssText = 'background:linear-gradient(90deg,#ff4757,#ff6b81);color:#fff;text-align:center;padding:10px 15px;font-weight:bold;font-size:0.95rem;position:sticky;top:0;z-index:9999;box-shadow:0 2px 10px rgba(0,0,0,0.3);';
+        document.body.prepend(banner);
+      }
+      banner.textContent = "📢 تنبيه من المنظم: " + siteAnnouncement;
+    } else if (banner) {
+      banner.remove();
+    }
+
+    // قفل التسجيل على الطلاب
+    if (isSiteLocked && !isAdmin) {
+      const pill = document.getElementById('userPill');
+      const form = document.getElementById('bringForm');
+      const wForm = document.getElementById('welcomeForm');
+      if (pill) pill.style.display = 'none';
+      if (form) form.innerHTML = '<div style="padding:15px;text-align:center;color:#ff6b6b;font-weight:bold;">🔒 تم إغلاق التسجيل والتعديل بواسطة المطور!</div>';
+      if (wForm) wForm.innerHTML = '<p style="text-align:center;color:#ff6b6b;font-weight:bold;padding:20px;">🔒 التسجيل مقفول حالياً، تقدر تتفرج على الموقع فقط.</p>';
+    }
+  }
+
+  // 2. فلتر منع الكلمات السخيفة قبل الإرسال
+  document.addEventListener('submit', e => {
+    if (isAdmin) return;
+    const inputs = e.target.querySelectorAll('input');
+    for (const inp of inputs) {
+      const val = (inp.value || '').toLowerCase();
+      if (BANNED_WORDS.some(w => val.includes(w))) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        alert("🚫 عذراً، هذا الاسم أو النص غير مسموح به! اكتب اسمك الحقيقي.");
+        return false;
+      }
+    }
+  }, true);
+
+  // 3. زر لوحة المطور العائم
+  function createAdminButton() {
+    if (document.getElementById('btnAdminFloating')) return;
+    const btn = document.createElement('button');
+    btn.id = 'btnAdminFloating';
+    btn.type = 'button';
+    btn.innerHTML = isAdmin ? '🛡️ لوحة المطور' : '🛡️';
+    btn.style.cssText = 'position:fixed;bottom:20px;left:20px;z-index:99999;background:#ff4757;color:#fff;border:none;border-radius:50px;padding:12px 18px;font-family:inherit;font-weight:bold;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,0.4);';
+
+    btn.onclick = async () => {
+      if (!isAdmin) {
+        const pass = prompt("🔐 أدخل كلمة سر المطور:");
+        if (pass === ADMIN_PASS) {
+          sessionStorage.setItem('od_is_admin', '1');
+          location.reload();
+        } else if (pass !== null) {
+          alert("❌ كلمة السر غير صحيحة!");
+        }
+        return;
+      }
+
+      const choice = prompt(
+        `🛡️ لوحة تحكم المطور (2/2):\n\n` +
+        `1 - ${isSiteLocked ? '🔓 فتح التسجيل للطلاب' : '🔒 إيقاف التسجيل عن الجميع'}\n` +
+        `2 - 📢 نشر / مسح إعلان عاجل أعلى الموقع\n` +
+        `3 - ➕ إضافة طالب وأكلته يدوياً\n` +
+        `4 - 🗑️ مسح جميع البطاقات والبيانات (تصفير)\n` +
+        `5 - 🚪 تسجيل الخروج من وضع المطور\n\n` +
+        `اكتب رقم الأمر (1 إلى 5):`
+      );
+
+      if (typeof isLive === 'undefined' || !isLive || !db) {
+        return alert("⚠️ الموقع يعمل في الوضع المحلي حالياً.");
+      }
+
+      if (choice === '1') {
+        await db.collection('stats').doc('control').set({ locked: !isSiteLocked }, { merge: true });
+        alert(!isSiteLocked ? "🔒 تم قفل التسجيل عن الجميع!" : "🔓 تم فتح التسجيل!");
+      } 
+      else if (choice === '2') {
+        const msg = prompt("اكتب نص الإعلان العاجل (اتركه فارغاً لمسح الإعلان الحالي):", siteAnnouncement);
+        if (msg !== null) {
+          await db.collection('stats').doc('control').set({ announcement: msg.trim() }, { merge: true });
+          alert(msg.trim() ? "✅ تم نشر الإعلان للجميع!" : "🗑️ تم إزالة الإعلان.");
+        }
+      }
+      else if (choice === '3') {
+        const sName = prompt("اسم الطالب:");
+        const sItem = prompt("الأكلة / المشروب:");
+        if (sName && sItem) {
+          await db.collection('bringing').add({
+            name: sName.trim(),
+            item: sItem.trim(),
+            cat: "🍔 أكل",
+            deviceId: "admin_" + Date.now(),
+            createdAt: Date.now()
+          });
+          alert("✅ تمت إضافة الطالب بنجاح!");
+        }
+      }
+      else if (choice === '4') {
+        if (confirm("⚠️ تحذير: سيتم حذف جميع الأسماء والأكلات المسجلة نهائياً! هل أنت متأكد؟")) {
+          const snap1 = await db.collection('bringing').get();
+          const snap2 = await db.collection('visitors').get();
+          snap1.forEach(d => d.ref.delete());
+          snap2.forEach(d => d.ref.delete());
+          alert("🧹 تم تصفير الموقع بالكامل!");
+        }
+      }
+      else if (choice === '5') {
+        sessionStorage.removeItem('od_is_admin');
         location.reload();
-      } else if (pass !== null) {
-        alert("❌ كلمة السر غير صحيحة!");
       }
-      return;
-    }
+    };
 
-    const choice = prompt(
-      `🛡️ لوحة تحكم المطور (2/2):\n\n` +
-      `1 - ${isSiteLocked ? '🔓 فتح التسجيل للطلاب' : '🔒 إيقاف التسجيل عن الجميع'}\n` +
-      `2 - 📢 نشر / مسح إعلان عاجل أعلى الموقع\n` +
-      `3 - ➕ إضافة طالب وأكلته يدوياً\n` +
-      `4 - 🗑️ مسح جميع البطاقات والبيانات (تصفير)\n` +
-      `5 - 🚪 تسجيل الخروج من وضع المطور\n\n` +
-      `اكتب رقم الأمر (1 إلى 5):`
-    );
+    document.body.appendChild(btn);
+  }
 
-    if (!isLive) return alert("⚠️ يجب تفعيل الاتصال اللايف أولاً.");
-
-    if (choice === '1') {
-      await db.collection('stats').doc('control').set({ locked: !isSiteLocked }, { merge: true });
-      alert(!isSiteLocked ? "🔒 تم قفل التسجيل!" : "🔓 تم فتح التسجيل!");
-    } 
-    else if (choice === '2') {
-      const msg = prompt("اكتب نص الإعلان العاجل (اتركه فارغاً لمسح الإعلان الحالي):", siteAnnouncement);
-      if (msg !== null) {
-        await db.collection('stats').doc('control').set({ announcement: msg.trim() }, { merge: true });
-        alert(msg.trim() ? "✅ تم نشر الإعلان للجميع!" : "🗑️ تم إزالة الإعلان.");
-      }
-    }
-    else if (choice === '3') {
-      const sName = prompt("اسم الطالب:");
-      const sItem = prompt("الأكلة / المشروب:");
-      if (sName && sItem) {
-        await db.collection('bringing').add({
-          name: sName.trim(),
-          item: sItem.trim(),
-          cat: "🍔 أكل",
-          deviceId: "admin_" + Date.now(),
-          createdAt: Date.now()
-        });
-        alert("✅ تمت إضافة الطالب بنجاح!");
-      }
-    }
-    else if (choice === '4') {
-      if (confirm("⚠️ تحذير: سيتم حذف جميع الأسماء والأكلات المسجلة نهائياً! هل أنت متأكد؟")) {
-        const snap1 = await db.collection('bringing').get();
-        const snap2 = await db.collection('visitors').get();
-        snap1.forEach(d => d.ref.delete());
-        snap2.forEach(d => d.ref.delete());
-        alert("🧹 تم تصفير الموقع بالكامل!");
-      }
-    }
-    else if (choice === '5') {
-      sessionStorage.removeItem('od_is_admin');
-      location.reload();
-    }
-  };
-  document.body.appendChild(adminBtn);
-
-  // 4. أزرار التعديل (✏️) والحذف (✖) على كل بطاقة في وضع المطور
-  if (isAdmin) {
+  // 4. أزرار التعديل (✏️) والحذف (✖) على بطاقات الأكل والمسابقة في وضع المطور
+  function startAdminCardControls() {
+    if (!isAdmin) return;
     setInterval(() => {
+      // بطاقات الرئيسية
       document.querySelectorAll('.bring-item').forEach((card, idx) => {
         if (card.querySelector('.admin-controls')) return;
-        const itemData = (typeof liveState !== 'undefined') ? liveState.bringing[idx] : null;
+        const itemData = (typeof liveState !== 'undefined' && liveState.bringing) ? liveState.bringing[idx] : null;
         if (!itemData || !itemData.id) return;
 
         card.style.position = 'relative';
@@ -1271,26 +1285,26 @@ setTimeout(() => {
         box.className = 'admin-controls';
         box.style.cssText = 'position:absolute;top:8px;left:8px;display:flex;gap:5px;z-index:100;';
 
-        // زر التعديل
         const editBtn = document.createElement('button');
+        editBtn.type = 'button';
         editBtn.textContent = '✏️';
         editBtn.title = 'تعديل الاسم أو الأكلة';
         editBtn.style.cssText = 'background:#ffa502;color:#fff;border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:12px;';
         editBtn.onclick = async () => {
           const newName = prompt("تعديل اسم الطالب:", itemData.name);
           const newItem = prompt("تعديل الصنف:", itemData.item);
-          if (newName && newItem) {
+          if (newName && newItem && db) {
             await db.collection('bringing').doc(itemData.id).update({ name: newName.trim(), item: newItem.trim() });
           }
         };
 
-        // زر الحذف
         const xBtn = document.createElement('button');
+        xBtn.type = 'button';
         xBtn.textContent = '✖';
         xBtn.title = 'حذف';
         xBtn.style.cssText = 'background:#ff4757;color:#fff;border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;font-weight:bold;';
         xBtn.onclick = async () => {
-          if (confirm(`حذف "${itemData.name} - ${itemData.item}"؟`)) {
+          if (confirm(`حذف "${itemData.name} - ${itemData.item}"؟`) && db) {
             await db.collection('bringing').doc(itemData.id).delete();
             if (itemData.deviceId) await db.collection('visitors').doc(itemData.deviceId).delete().catch(()=>{});
           }
@@ -1300,7 +1314,36 @@ setTimeout(() => {
         box.appendChild(xBtn);
         card.appendChild(box);
       });
+
+      // بطاقات مسابقة الأكل (contest.html)
+      document.querySelectorAll('.entry-card').forEach(card => {
+        if (card.querySelector('.admin-del-contest')) return;
+        const voteBtn = card.querySelector('[data-vote]');
+        if (!voteBtn) return;
+        const entryId = voteBtn.getAttribute('data-vote');
+
+        card.style.position = 'relative';
+        const xBtn = document.createElement('button');
+        xBtn.type = 'button';
+        xBtn.className = 'admin-del-contest';
+        xBtn.textContent = '✖';
+        xBtn.title = 'حذف من المسابقة';
+        xBtn.style.cssText = 'position:absolute;top:10px;left:10px;background:#ff4757;color:#fff;border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-weight:bold;z-index:100;';
+        xBtn.onclick = async () => {
+          if (confirm('حذف هذه المشاركة من المسابقة نهائياً؟') && db) {
+            await db.collection('contest').doc(entryId).delete();
+          }
+        };
+        card.appendChild(xBtn);
+      });
     }, 800);
   }
-}, 500);
 
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      initAdminListener();
+      createAdminButton();
+      startAdminCardControls();
+    }, 500);
+  });
+})();
