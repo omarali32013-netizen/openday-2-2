@@ -1,9 +1,10 @@
 /* ===== خطوط ثمانية الرسمية ===== */
-@font-face{font-family:"ThmanyahSans";src:url("fonts/thmanyahsans-Light.otf") format("opentype");font-weight:300;font-display:swap}
-@font-face{font-family:"ThmanyahSans";src:url("fonts/thmanyahsans-Regular.otf") format("opentype");font-weight:400;font-display:swap}
-@font-face{font-family:"ThmanyahSans";src:url("fonts/thmanyahsans-Medium.otf") format("opentype");font-weight:500;font-display:swap}
-@font-face{font-family:"ThmanyahSans";src:url("fonts/thmanyahsans-Bold.otf") format("opentype");font-weight:700;font-display:swap}
-@font-face{font-family:"ThmanyahSans";src:url("fonts/thmanyahsans-Black.otf") format("opentype");font-weight:900;font-display:swap}
+@font-face{font-family:"ThmanyahSans";src:url("thmanyahsans-Light.otf") format("opentype");font-weight:300;font-display:swap}
+@font-face{font-family:"ThmanyahSans";src:url("thmanyahsans-Regular.otf") format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"ThmanyahSans";src:url("thmanyahsans-Medium.otf") format("opentype");font-weight:500;font-display:swap}
+@font-face{font-family:"ThmanyahSans";src:url("thmanyahsans-Bold.otf") format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"ThmanyahSans";src:url("thmanyahsans-Black.otf") format("opentype");font-weight:900;font-display:swap}
+
 
 /* ===== المتغيرات: ستايل حفلة وأوبن داي (نهاري + ليلي) ===== */
 :root{
