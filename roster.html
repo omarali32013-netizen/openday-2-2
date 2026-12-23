@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <title>كشف الأسماء والعدد 📋 | Open Day 2/2</title>
+</head>
+<body data-page="roster">
+<main>
+  <section class="section">
+    <span class="badge"><i class="fa-solid fa-clipboard-list"></i> تجميع الأسماء والعدد — مباشر</span>
+    <h1>كشف الحضور والأكل — فصل 2/2 📋</h1>
+    <p class="lead">كل طالب يفتح الموقع ويسجّل اسمه بيظهر هنا فوراً مع الحاجة اللي هيجيبها، عشان تجمع الأسماء والعدد بسهولة.</p>
+
+    <div class="stats-bar">
+      <div class="glass stat-card">
+        <span class="stat-icon">👥</span>
+        <strong id="statRegistered">0</strong>
+        <span>إجمالي المسجلين</span>
+      </div>
+      <div class="glass stat-card">
+        <span class="stat-icon">✅</span>
+        <strong id="statConfirmed">0</strong>
+        <span>حددوا هيجيبوا إيه</span>
+      </div>
+      <div class="glass stat-card">
+        <span class="stat-icon">⏳</span>
+        <strong id="statPending">0</strong>
+        <span>لسه ما حددوش</span>
+      </div>
+      <div class="glass stat-card">
+        <span class="stat-icon">👀</span>
+        <strong id="statVisits">0</strong>
+        <span>إجمالي الزيارات</span>
+      </div>
+    </div>
+
+    <div class="roster-toolbar">
+      <div class="tabs" id="rosterFilterTabs" style="margin-bottom:0">
+        <button class="chipf active" data-filter="all" type="button">الكل</button>
+        <button class="chipf" data-filter="ready" type="button">✅ حدد هيجيب إيه</button>
+        <button class="chipf" data-filter="pending" type="button">⏳ لسه ما حددش</button>
+      </div>
+      <input class="field roster-search" id="rosterSearch" type="search" placeholder="ابحث باسم أو صنف...">
+      <div class="roster-actions">
+        <button class="btn gold sm" id="copyWhatsappBtn" type="button"><i class="fa-brands fa-whatsapp"></i> نسخ لواتساب</button>
+        <button class="btn teal sm" id="exportCsvBtn" type="button"><i class="fa-solid fa-file-excel"></i> تحميل Excel</button>
+        <button class="btn sm" id="printRosterBtn" type="button"><i class="fa-solid fa-print"></i> طباعة</button>
+      </div>
+    </div>
+
+    <div class="glass roster-table-wrap">
+      <table class="roster-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>الاسم</th>
+            <th>هيجيب إيه</th>
+            <th>الحالة</th>
+            <th>الزيارات</th>
+            <th>آخر دخول</th>
+          </tr>
+        </thead>
+        <tbody id="rosterBody"></tbody>
+      </table>
+      <div id="rosterEmpty" class="empty-state" hidden>
+        <i class="fa-regular fa-clipboard"></i>
+        <h3>لسه مفيش أسماء مسجلة</h3>
+        <p>أول ما صحابك يفتحوا الموقع ويكتبوا أسماءهم هتظهر هنا فوراً 🎉</p>
+      </div>
+    </div>
+  </section>
+</main>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

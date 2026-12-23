@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <title>ألبوم صور الحفلة | Open Day</title>
+</head>
+<body data-page="gallery">
+<main>
+  <section class="section">
+    <span class="badge"><i class="fa-solid fa-camera-retro"></i> ذكريات Open Day</span>
+    <h1>ألبوم صور الحفلة 📸</h1>
+    <p class="lead">الصفحة دي فاضية ومستنية صورنا بعد الحفلة! ارفع أي صورة وهتضغط تلقائياً وتظهر لكل الفصل مجاناً.</p>
+
+    <div class="glass upload-zone">
+      <i class="fa-solid fa-cloud-arrow-up"></i>
+      <h3>ارفع صور الحفلة هنا</h3>
+      <input class="field" id="photoCaption" type="text" placeholder="اكتب تعليق للصورة (اختياري)..." maxlength="60">
+      <input id="photoInput" type="file" accept="image/*" multiple hidden>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+        <button class="btn hot" id="pickPhotoBtn" type="button"><i class="fa-solid fa-image"></i> اختيار صور من الجهاز</button>
+      </div>
+      <p class="upload-status" id="albumStatus" hidden></p>
+    </div>
+
+    <div id="albumEmpty" class="glass empty-state">
+      <i class="fa-regular fa-images"></i>
+      <h3>الألبوم فاضي حالياً!</h3>
+      <p>أول ما نخلص الحفلة بكرة، ارفع صورنا الحلوة هنا عشان تفضل ذكرى لـ 2/2 🎉</p>
+    </div>
+    <div class="gallery-grid" id="albumGrid"></div>
+  </section>
+</main>
+
+<div class="modal" id="lightbox" aria-hidden="true">
+  <img id="lbImg" src="" alt="صورة من الحفلة">
+</div>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

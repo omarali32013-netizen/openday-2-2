@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <title>حفلة وأوبن داي 2/2 🎉</title>
+</head>
+<body data-page="home">
+<main>
+  <section class="hero">
+    <div>
+      <span class="badge"><i class="fa-solid fa-champagne-glasses"></i> حفلة وأوبن داي — بكرة!</span>
+      <h1>أحلى Open Day وحفلة لفصل 2/2 🎉🍔</h1>
+      <p>سجّل اسمك وهتجيب إيه عشان الكل يشوفه لايف، العب تحديات وأسئلة الأكل، شارك في مسابقة <strong>أكتر واحد أكل</strong> بالإثبات عشان الجائزة، وارفع صورنا بعد الحفلة!</p>
+      <div class="hero-actions">
+        <a class="btn hot" href="#bring-sec"><i class="fa-solid fa-plus"></i> سجّل هتجيب إيه</a>
+        <a class="btn gold" href="roster.html"><i class="fa-solid fa-clipboard-list"></i> الكشف والعدد</a>
+        <a class="btn" href="contest.html"><i class="fa-solid fa-trophy"></i> مسابقة الأكل</a>
+      </div>
+    </div>
+
+    <div class="glass countdown-card">
+      <h3><i class="fa-regular fa-clock"></i> العد التنازلي لبداية الحفلة</h3>
+      <p class="cd-note">غداً الخميس — الساعة 8:00 صباحاً</p>
+      <div class="cd-grid">
+        <div class="cd-box"><strong id="cdDays">00</strong><span>يوم</span></div>
+        <div class="cd-box"><strong id="cdHours">00</strong><span>ساعة</span></div>
+        <div class="cd-box"><strong id="cdMins">00</strong><span>دقيقة</span></div>
+        <div class="cd-box"><strong id="cdSecs">00</strong><span>ثانية</span></div>
+      </div>
+      <p id="cdStatus" class="tag">استعدوا لأقوى أوبن داي! 🥳</p>
+    </div>
+  </section>
+
+  <!-- عداد الزوار والأسماء المباشر -->
+  <section class="stats-bar" aria-label="إحصائيات مباشرة">
+    <div class="glass stat-card">
+      <span class="stat-icon">👥</span>
+      <strong id="statRegistered">0</strong>
+      <span>مسجّلين أسماءهم</span>
+    </div>
+    <div class="glass stat-card">
+      <span class="stat-icon">👀</span>
+      <strong id="statVisits">0</strong>
+      <span>إجمالي الزيارات</span>
+    </div>
+    <div class="glass stat-card">
+      <span class="stat-icon">✅</span>
+      <strong id="statConfirmed">0</strong>
+      <span>أكدوا هيجيبوا إيه</span>
+    </div>
+    <div class="glass stat-card">
+      <span class="stat-icon">🍔</span>
+      <strong id="statItems">0</strong>
+      <span>أصناف مسجلة</span>
+    </div>
+  </section>
+
+  <!-- قسم مين هيجيب إيه (لايف للكل) -->
+  <section class="section" id="bring-sec">
+    <h2><i class="fa-solid fa-basket-shopping"></i> مين هيجيب إيه بكرة؟ (مباشر للكل)</h2>
+    <p class="lead">اكتب اسمك والحاجة اللي هتجيبها وهتظهر لكل الفصل فوراً عشان ما نكررش نفس الأكل!</p>
+
+    <form class="glass bring-form" id="bringForm">
+      <input class="field" id="bName" placeholder="اسمك (مثال: عمر علي)" required maxlength="35">
+      <input class="field" id="bItem" placeholder="هتجيب إيه؟ (مثال: بيتزا / بيبسي / دونات)" required maxlength="60">
+      <select id="bCat">
+        <option value="🍔 أكل">🍔 أكل</option>
+        <option value="🍩 حلويات">🍩 حلويات</option>
+        <option value="🥤 مشروبات">🥤 مشروبات</option>
+        <option value="🍟 سناكس">🍟 سناكس</option>
+      </select>
+      <button class="btn hot" type="submit" id="bSubmit"><i class="fa-solid fa-paper-plane"></i> أضف للقائمة</button>
+    </form>
+
+    <div class="bring-grid" id="bringList"></div>
+
+    <div class="glass roster-cta">
+      <span style="font-weight:700"><i class="fa-solid fa-users" style="color:var(--primary)"></i> عايز تشوف كشف الأسماء الكامل والعدد وتنسخه لواتساب أو Excel؟</span>
+      <a class="btn gold sm" href="roster.html"><i class="fa-solid fa-clipboard-list"></i> افتح كشف الأسماء والعدد ←</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2><i class="fa-solid fa-gamepad"></i> أقسام وألعاب الحفلة</h2>
+    <p class="lead">استمتع بكل التحديات قبل وأثناء الأوبن داي.</p>
+    <div class="cards-grid">
+      <a class="glass feat-card" href="roster.html">
+        <span class="feat-icon">📋</span>
+        <h3>الكشف والعدد</h3>
+        <p style="color:var(--muted)">شوف كل اسم دخل الموقع، هيجيب معاه إيه، والعدد الإجمالي مع زر نسخ لواتساب وتصدير Excel.</p>
+        <span class="tag">افتح الكشف ←</span>
+      </a>
+      <a class="glass feat-card" href="contest.html">
+        <span class="feat-icon">🏆</span>
+        <h3>مسابقة أكتر واحد أكل</h3>
+        <p style="color:var(--muted)">ارفع صورة أو فيديو إثبات لأكلك واكتب اسمك عشان تكسب الجائزة الرسمية في الفصل!</p>
+        <span class="tag">شارك الآن ←</span>
+      </a>
+      <a class="glass feat-card" href="quiz.html">
+        <span class="feat-icon">🍕</span>
+        <h3>أسئلة الأكل (34 سؤال)</h3>
+        <p style="color:var(--muted)">خمّن الأكلة، خمّن موطنها، ومعلومات أكل سريعة حول العالم.</p>
+        <span class="tag">ابدأ التحدي ←</span>
+      </a>
+      <a class="glass feat-card" href="builder.html">
+        <span class="feat-icon">🧪</span>
+        <h3>لعبة ابني أكلتك</h3>
+        <p style="color:var(--muted)">اخلط مكونات مجنونة وشوف الشيف هيسمي اختراعك إيه ونزّله PNG!</p>
+        <span class="tag">ادخل المطبخ ←</span>
+      </a>
+      <a class="glass feat-card" href="gallery.html">
+        <span class="feat-icon">📸</span>
+        <h3>ألبوم صور الحفلة</h3>
+        <p style="color:var(--muted)">صفحة فاضية وجاهزة نرفع عليها صورنا الحلوة بعد الحفلة وتظهر للكل.</p>
+        <span class="tag">افتح الألبوم ←</span>
+      </a>
+    </div>
+  </section>
+</main>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

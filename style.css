@@ -1,0 +1,224 @@
+/* ===== خطوط ثمانية الرسمية ===== */
+@font-face{font-family:"ThmanyahSans";src:url("fonts/thmanyahsans-Light.otf") format("opentype");font-weight:300;font-display:swap}
+@font-face{font-family:"ThmanyahSans";src:url("fonts/thmanyahsans-Regular.otf") format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"ThmanyahSans";src:url("fonts/thmanyahsans-Medium.otf") format("opentype");font-weight:500;font-display:swap}
+@font-face{font-family:"ThmanyahSans";src:url("fonts/thmanyahsans-Bold.otf") format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"ThmanyahSans";src:url("fonts/thmanyahsans-Black.otf") format("opentype");font-weight:900;font-display:swap}
+
+/* ===== المتغيرات: ستايل حفلة وأوبن داي (نهاري + ليلي) ===== */
+:root{
+  --navy:#1e1633; --primary:#ff5e3a; --accent:#ffb703; --teal:#06b6d4;
+  --ok:#059669; --ok-bg:rgba(16,185,129,.16);
+  --warn:#b45309; --warn-bg:rgba(255,183,3,.2);
+  --ink:#1b1528; --muted:#564f68;
+  --glass:rgba(255,255,255,.78); --line:rgba(30,22,51,.14);
+  --bgA:#fff1e6; --bgB:#fce7f3;
+}
+[data-theme=dark]{
+  --ink:#f3effa; --muted:#b5adc9; --glass:rgba(30,22,51,.68);
+  --line:rgba(255,255,255,.15); --bgA:#110b22; --bgB:#24112e;
+  --ok:#34d399; --ok-bg:rgba(16,185,129,.22);
+  --warn:#ffb703; --warn-bg:rgba(255,183,3,.18);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:"ThmanyahSans","Cairo",sans-serif;color:var(--ink);line-height:1.75;min-height:100vh;background:linear-gradient(155deg,var(--bgA),var(--bgB)) fixed}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.glass{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px}
+
+/* ===== شريط التنقل ===== */
+.navbar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:10px 5%;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);background:rgba(255,255,255,.38)}
+[data-theme=dark] .navbar{background:rgba(17,11,34,.6)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem}
+.brand i{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav-links>a{padding:6px 12px;border-radius:10px;font-weight:700;font-size:.93rem}
+.nav-links>a:hover,.nav-links>a.active{background:var(--glass);color:var(--primary)}
+[data-theme=dark] .nav-links>a.active{color:var(--accent)}
+.tools{display:flex;align-items:center;gap:6px;margin-inline-start:6px;flex-wrap:wrap}
+.icon-btn{background:none;border:0;width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;font-size:1rem}
+.icon-btn:hover{background:var(--glass)}
+.nav-toggle{display:none;border:1px solid var(--line)}
+.live-pill{font-size:.76rem;padding:3px 10px;border-radius:999px;font-weight:700;background:var(--ok-bg);color:var(--ok);border:1px solid rgba(16,185,129,.4)}
+.live-pill.local{background:var(--warn-bg);color:var(--warn);border-color:rgba(255,183,3,.45)}
+.user-pill{font-size:.8rem;padding:4px 11px;border-radius:999px;font-weight:700;background:var(--glass);border:1px solid var(--line);display:inline-flex;align-items:center;gap:5px;max-width:165px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user-pill:hover{border-color:var(--accent)}
+
+/* ===== التخطيط ===== */
+main{max-width:1180px;margin:auto;padding:0 5% 70px}
+.section{padding:34px 0 10px}
+h1,h2{color:var(--primary);font-weight:900}
+[data-theme=dark] h1,[data-theme=dark] h2{color:var(--accent)}
+h2{font-size:1.72rem;margin-bottom:6px}
+.lead{color:var(--muted);margin-bottom:18px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:12px;border:2px solid var(--primary);font-weight:700;background:transparent;transition:.2s}
+.btn.gold{background:var(--accent);border-color:var(--accent);color:#1e1633}
+.btn.hot{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#0f172a}
+.btn:hover{transform:translateY(-1px);opacity:.93}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn.sm{padding:6px 13px;font-size:.88rem}
+.badge{display:inline-block;padding:4px 14px;border-radius:999px;background:var(--accent);color:#1e1633;font-weight:900;font-size:.88rem;margin-bottom:10px}
+.tag{display:inline-block;font-size:.82rem;padding:2px 12px;border-radius:999px;background:rgba(255,94,58,.15);color:var(--primary);font-weight:700}
+[data-theme=dark] .tag{background:rgba(255,183,3,.2);color:var(--accent)}
+.status-ok{display:inline-block;font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-weight:700}
+.status-pending{display:inline-block;font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--warn-bg);color:var(--warn);font-weight:700}
+
+/* ===== القسم التعريفي والعداد ===== */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:28px;padding:34px 0 16px}
+.hero h1{font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.3;margin-bottom:10px}
+.hero p{color:var(--muted);margin-bottom:18px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+
+.countdown-card{padding:24px;text-align:center;border:2px solid var(--accent)}
+.countdown-card h3{font-size:1.2rem;margin-bottom:6px}
+.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.cd-box{padding:12px 6px;border-radius:12px;background:var(--navy);color:#fff}
+.cd-box strong{display:block;font-size:1.9rem;color:var(--accent);line-height:1.2;font-weight:900}
+.cd-box span{font-size:.8rem;color:#d6cde8}
+.cd-note{font-size:.9rem;color:var(--muted);font-weight:700}
+
+/* ===== شريط الإحصائيات اللايف (عداد الزوار والأسماء) ===== */
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 22px}
+.stat-card{padding:16px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.stat-card .stat-icon{font-size:1.45rem;margin-bottom:2px}
+.stat-card strong{font-size:1.9rem;font-weight:900;color:var(--primary);line-height:1.15}
+[data-theme=dark] .stat-card strong{color:var(--accent)}
+.stat-card span{font-size:.86rem;color:var(--muted);font-weight:700}
+
+/* ===== قسم "هتجيب إيه؟" ===== */
+.bring-form{display:grid;grid-template-columns:1fr 1.3fr .8fr auto;gap:10px;padding:18px;margin-bottom:18px;align-items:center}
+.field,select,textarea{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--glass)}
+.bring-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.bring-item{padding:14px 16px;display:flex;flex-direction:column;gap:6px;position:relative}
+.bring-item h4{font-size:1.05rem;font-weight:900}
+.bring-item p{color:var(--muted);font-weight:500}
+.roster-cta{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px}
+
+/* ===== صفحة الكشف والعدد (roster.html) ===== */
+.roster-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.roster-actions{display:flex;flex-wrap:wrap;gap:8px}
+.roster-search{max-width:260px}
+.roster-table-wrap{overflow-x:auto;padding:8px}
+.roster-table{width:100%;border-collapse:collapse;min-width:620px}
+.roster-table th,.roster-table td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);vertical-align:middle}
+.roster-table th{font-weight:900;color:var(--primary);background:rgba(255,94,58,.08);white-space:nowrap}
+[data-theme=dark] .roster-table th{color:var(--accent);background:rgba(255,183,3,.08)}
+.roster-table tbody tr:last-child td{border-bottom:0}
+.roster-table tbody tr:hover{background:rgba(255,183,3,.07)}
+
+/* ===== بطاقات سريعة ===== */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.feat-card{padding:20px;display:flex;flex-direction:column;gap:10px;transition:.2s}
+.feat-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.feat-icon{font-size:2.2rem}
+
+/* ===== صفحة الأسئلة ===== */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chipf{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-weight:700;font-size:.92rem}
+.chipf.active{background:var(--primary);border-color:var(--primary);color:#fff}
+
+.quiz-card{padding:24px;max-width:780px;margin:auto}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.clue-box{padding:18px;border-radius:14px;background:rgba(255,183,3,.12);border:1px dashed var(--accent);margin-bottom:16px;text-align:center}
+.clue-emoji{font-size:3rem;display:block;margin-bottom:6px}
+.clue-text{font-size:1.2rem;font-weight:700}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.opt{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--glass);text-align:start;font-weight:700;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--accent);transform:translateY(-1px)}
+.opt.ok{background:rgba(16,185,129,.28);border-color:#10b981}
+.opt.bad{background:rgba(239,68,68,.28);border-color:#ef4444}
+.fb{min-height:1.8em;font-weight:700;margin-bottom:10px;color:var(--muted)}
+
+/* ===== لعبة ابني أكلتك ===== */
+.builder-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+.ing-panel{padding:20px;display:flex;flex-direction:column;gap:16px}
+.ing-group h3{font-size:1.05rem;margin-bottom:8px;color:var(--primary)}
+[data-theme=dark] .ing-group h3{color:var(--accent)}
+.ing-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ing-btn{padding:8px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);font-weight:700;font-size:.92rem;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.ing-btn:hover{border-color:var(--accent)}
+.ing-btn.picked{background:var(--primary);color:#fff;border-color:var(--primary);transform:scale(1.03)}
+
+.pot-panel{padding:22px;display:flex;flex-direction:column;gap:14px;text-align:center;position:sticky;top:84px}
+.pot-stage{min-height:130px;padding:16px;border-radius:16px;background:rgba(30,22,51,.08);border:2px dashed var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+[data-theme=dark] .pot-stage{background:rgba(255,255,255,.05)}
+.picked-pill{padding:5px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--accent);font-weight:700;font-size:.88rem}
+.result-box{padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(255,94,58,.14),rgba(255,183,3,.18));border:2px solid var(--accent);text-align:center}
+.result-box h3{font-size:1.4rem;margin-bottom:6px;color:var(--primary)}
+[data-theme=dark] .result-box h3{color:var(--accent)}
+.meter{height:10px;border-radius:999px;background:rgba(0,0,0,.15);overflow:hidden;margin:10px 0}
+.meter-fill{height:100%;background:linear-gradient(90deg,#10b981,#ffb703,#ff5e3a);transition:width .4s}
+
+/* ===== مسابقة أكتر واحد أكل & الألبوم ===== */
+.contest-form{display:grid;gap:12px;padding:22px;max-width:680px;margin-bottom:26px}
+.contest-form label{font-weight:700}
+.contest-grid,.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.entry-card,.photo-card{overflow:hidden;display:flex;flex-direction:column}
+.entry-media img,.entry-media video,.photo-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#000}
+.entry-body,.photo-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.entry-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px}
+.vote-btn{padding:6px 14px;border-radius:999px;border:1px solid var(--accent);background:rgba(255,183,3,.15);font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.vote-btn:hover{background:var(--accent);color:#1e1633}
+
+.upload-zone{padding:28px;text-align:center;border:2px dashed var(--accent);display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:24px}
+.upload-zone i{font-size:2.6rem;color:var(--primary)}
+.empty-state{padding:44px 20px;text-align:center;color:var(--muted)}
+.empty-state i{font-size:3rem;opacity:.5;margin-bottom:10px;display:block}
+
+/* ===== نافذة الترحيب وتسجيل الاسم ===== */
+.modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:16px;background:rgba(10,6,20,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal.open{display:grid}
+.modal img{max-width:92vw;max-height:82vh;border-radius:14px;border:2px solid var(--accent)}
+.welcome-card{width:100%;max-width:470px;padding:28px 24px;border:2px solid var(--accent);display:flex;flex-direction:column;gap:14px;animation:popIn .22s ease-out}
+@keyframes popIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.welcome-card h2{font-size:1.55rem;line-height:1.35}
+.welcome-card .sub{color:var(--muted);font-size:.95rem}
+.welcome-form{display:grid;gap:11px}
+.welcome-form label{font-weight:700;font-size:.92rem;margin-bottom:-4px}
+.welcome-hint{font-size:.82rem;color:var(--muted);text-align:center}
+
+.footer{text-align:center;padding:24px 5%;color:var(--muted);border-top:1px solid var(--line);font-size:.92rem}
+.toast{position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:130;padding:10px 20px;font-weight:700;background:var(--navy);color:#fff;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+
+@media(max-width:860px){
+  .hero,.builder-layout,.bring-form{grid-template-columns:1fr}
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .opts{grid-template-columns:1fr}
+  .nav-toggle{display:grid}
+  .nav-links{display:none;flex-basis:100%;flex-direction:column;align-items:stretch}
+  .nav-links.open{display:flex}
+  .roster-search{max-width:none}
+}
+
+/* ===== تنسيق الطباعة لكشف الأسماء ===== */
+@media print{
+  body{background:#fff !important;color:#000 !important}
+  .navbar,.footer,.roster-toolbar,.tabs,.toast,.modal{display:none !important}
+  .glass{background:#fff !important;border:1px solid #ccc !important;backdrop-filter:none !important}
+  h1,h2,.stat-card strong,.roster-table th{color:#000 !important}
+  .roster-table th{background:#eee !important}
+  main{max-width:none;padding:10px}
+}
+
+/* ===== إضافات الحفظ المجاني في Firestore وروابط الفيديو ===== */
+.live-pill.err{background:rgba(239,68,68,.18);color:#ef4444;border-color:rgba(239,68,68,.45)}
+.or-divider{text-align:center;color:var(--muted);font-weight:700;font-size:.86rem;margin:2px 0}
+.form-note{font-size:.84rem;color:var(--muted);line-height:1.6}
+.form-err{font-size:.88rem;color:#ef4444;font-weight:700;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);padding:8px 12px;border-radius:10px}
+.embed-wrap{position:relative;width:100%;aspect-ratio:4/3;background:#000}
+.embed-wrap iframe{width:100%;height:100%;border:0;display:block}
+.video-link-box{width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,#1e1633,#3b1d4a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center}
+.video-link-box i{font-size:2.4rem;color:var(--accent)}
+.photo-body-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.del-mini{background:none;border:0;color:#ef4444;padding:4px 8px;border-radius:8px;font-size:.85rem;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.del-mini:hover{background:rgba(239,68,68,.12)}
+.upload-status{font-size:.88rem;font-weight:700;color:var(--primary)}
+[data-theme=dark] .upload-status{color:var(--accent)}
+.db-banner{padding:12px 16px;margin-top:14px;border:1px solid rgba(239,68,68,.45);background:rgba(239,68,68,.12);border-radius:14px;font-weight:700;font-size:.9rem;line-height:1.6}

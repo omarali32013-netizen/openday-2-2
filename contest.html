@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <title>مسابقة أكتر واحد أكل 🏆 | Open Day</title>
+</head>
+<body data-page="contest">
+<main>
+  <section class="section">
+    <span class="badge"><i class="fa-solid fa-trophy"></i> جائزة رسمية في الفصل!</span>
+    <h1>مسابقة أكتر واحد أكل 🍔🔥</h1>
+    <p class="lead">أكلت كتير في الأوبن داي؟ اكتب اسمك وأكلت إيه وارفع <strong>صورة إثبات</strong> (بتنضغط تلقائياً وتظهر للكل) أو <strong>رابط فيديو</strong> (يوتيوب أو Google Drive) عشان تكسب الجائزة في الفصل!</p>
+
+    <form class="glass contest-form" id="contestForm" novalidate>
+      <label for="eName">اسمك *</label>
+      <input class="field" id="eName" placeholder="اكتب اسمك بالكامل..." required maxlength="40">
+
+      <label for="eDesc">أكلت إيه؟ (الكمية والأصناف) *</label>
+      <input class="field" id="eDesc" placeholder="مثال: 3 قطع بيتزا + 2 شاورما + علبة دونات 😂" required maxlength="120">
+
+      <label for="eFile">إثبات: صورة (أفضل خيار) أو فيديو صغير جداً (أقل من 500KB)</label>
+      <input class="field" id="eFile" type="file" accept="image/*,video/*">
+
+      <div class="or-divider">— أو —</div>
+
+      <label for="eVideoUrl">رابط فيديو الإثبات (لو الفيديو كبير — Google Drive / YouTube / إلخ)</label>
+      <input class="field" id="eVideoUrl" type="url" placeholder="https://..." dir="ltr" style="text-align:left">
+
+      <p class="form-note">💡 الصور بتتضغط تلقائياً وتتحفظ مجاناً وتظهر لكل الفصل فوراً. لو عندك فيديو كبير، ارفعه على Google Drive (بإعداد "أي شخص لديه الرابط") أو YouTube والصق الرابط فوق.</p>
+      <p class="form-err" id="eError" hidden></p>
+
+      <button class="btn hot" type="submit" id="eSubmit"><i class="fa-solid fa-cloud-arrow-up"></i> رفع الإثبات والمشاركة</button>
+    </form>
+
+    <h2><i class="fa-solid fa-fire"></i> المتسابقين وإثباتاتهم (مباشر)</h2>
+    <p class="lead">صوّت لأقوى أكّيل في فصل 2/2!</p>
+    <div id="contestEmpty" class="glass empty-state">
+      <i class="fa-solid fa-utensils"></i>
+      <h3>لسه مفيش حد رفع إثبات!</h3>
+      <p>كن أول واحد يشارك في المسابقة ويرفع صورة أو رابط فيديو لأكله 🏆</p>
+    </div>
+    <div class="contest-grid" id="contestGrid"></div>
+  </section>
+</main>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

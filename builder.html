@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <title>ابني أكلتك المضحكة | Open Day</title>
+</head>
+<body data-page="builder">
+<main>
+  <section class="section">
+    <span class="badge"><i class="fa-solid fa-hat-chef"></i> مطبخ 2/2 المجنون</span>
+    <h1>لعبة ابني أكلتك 🍔🧪</h1>
+    <p class="lead">اختار من 2 لـ 6 مكونات (عادي أو مجنون!) واضغط "اطبخ الاختراع" عشان تشوف النتيجة المضحكة وتنزلها صورة PNG!</p>
+
+    <div class="builder-layout">
+      <div class="glass ing-panel" id="ingPanel"></div>
+
+      <div class="glass pot-panel">
+        <h3><i class="fa-solid fa-fire-burner" style="color:var(--primary)"></i> طبقك الحالي (<span id="pickCount">0</span>/6)</h3>
+        <div class="pot-stage" id="potStage">
+          <span style="color:var(--muted)">اضغط على المكونات عشان تضيفها هنا...</span>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button class="btn hot" id="cookBtn" type="button"><i class="fa-solid fa-wand-magic-sparkles"></i> اطبخ الاختراع!</button>
+          <button class="btn sm" id="randomBtn" type="button"><i class="fa-solid fa-dice"></i> عشوائي</button>
+          <button class="btn sm" id="clearPotBtn" type="button"><i class="fa-solid fa-trash"></i> مسح</button>
+        </div>
+        <div class="result-box" id="dishResult" hidden></div>
+      </div>
+    </div>
+  </section>
+</main>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

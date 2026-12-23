@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <title>أسئلة وتحديات الأكل | Open Day</title>
+</head>
+<body data-page="quiz">
+<main>
+  <section class="section">
+    <span class="badge"><i class="fa-solid fa-fire"></i> تحدي الجعانين</span>
+    <h1>أسئلة الأكل: خمّن الأكلة وموطنها!</h1>
+    <p class="lead">اختر نوع التحدي اللي عايزه — عندنا 34 سؤال متنوع عشان ما تزهقش.</p>
+
+    <div class="tabs" id="quizTabs">
+      <button class="chipf active" data-mode="guess" type="button">🍽️ خمّن الأكلة (12 سؤال)</button>
+      <button class="chipf" data-mode="origin" type="button">🌍 خمّن موطنها (12 سؤال)</button>
+      <button class="chipf" data-mode="trivia" type="button">🧠 معلومات أكل (10 أسئلة)</button>
+      <button class="chipf" data-mode="all" type="button">🔥 التحدي الشامل (34 سؤال)</button>
+    </div>
+
+    <div class="glass quiz-card" id="quizCard"></div>
+  </section>
+</main>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
