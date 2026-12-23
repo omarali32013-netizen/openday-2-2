@@ -1127,3 +1127,114 @@ if (page === 'contest') initContest();
 if (page === 'quiz') initQuiz();
 if (page === 'builder') initBuilder();
 if (page === 'gallery') initGallery();
+
+/* =========================================================================
+   🛡️ نظام تحكم المطور (Admin Mode) — يضاف في نهاية الملف
+   ========================================================================= */
+const ADMIN_PASS = "omar2026"; // 👈 غيّر دي لكلمة السر الخاصة بيك
+let isAdmin = sessionStorage.getItem('od_is_admin') === '1';
+let isSiteLocked = false;
+
+// 1. مراقبة حالة قفل الموقع من Firestore
+if (isLive && db) {
+  db.collection('stats').doc('control').onSnapshot(snap => {
+    isSiteLocked = snap.exists ? !!snap.data().locked : false;
+    applySiteLockUI();
+  });
+}
+
+function applySiteLockUI() {
+  const pill = $('#userPill');
+  const bringForm = $('#bringForm');
+  const wForm = $('#welcomeForm');
+  
+  if (isSiteLocked && !isAdmin) {
+    if (pill) { pill.style.display = 'none'; }
+    if (bringForm) {
+      bringForm.innerHTML = `<div class="glass" style="padding:15px;text-align:center;color:#ff6b6b;font-weight:bold;">🔒 تم إغلاق التسجيل والتعديل بواسطة المطور!</div>`;
+    }
+    if (wForm) {
+      wForm.innerHTML = `<p style="text-align:center;color:#ff6b6b;font-weight:bold;padding:20px;">🔒 التسجيل مقفول حالياً، تقدر تتفرج على الموقع فقط.</p>`;
+    }
+  }
+}
+
+// 2. إضافة زر المطور في الشريط العلوي وإدارة الصلاحيات
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    const tools = $('.tools');
+    if (tools && !$('#btnAdmin')) {
+      tools.insertAdjacentHTML('beforeend', `
+        <button class="icon-btn" id="btnAdmin" type="button" title="لوحة المطور" style="${isAdmin ? 'color:#ff4757;border-color:#ff4757;' : ''}">
+          <i class="fa-solid fa-shield-halved"></i>
+        </button>
+      `);
+
+      $('#btnAdmin').addEventListener('click', async () => {
+        if (!isAdmin) {
+          const pass = prompt("🔐 أدخل كلمة سر المطور:");
+          if (pass === ADMIN_PASS) {
+            isAdmin = true;
+            sessionStorage.setItem('od_is_admin', '1');
+            toast("أهلاً يا مطور! تم تفعيل أزرار الحذف X والتحكم 🛡️");
+            location.reload();
+          } else if (pass !== null) {
+            toast("❌ كلمة السر غلط!");
+          }
+        } else {
+          // قائمة خيارات المطور
+          const action = prompt(
+            `🛡️ لوحة تحكم المطور:\n` +
+            `1 - ${isSiteLocked ? '🔓 فتح التسجيل للطلاب' : '🔒 إيقاف التسجيل عن الجميع'}\n` +
+            `2 - 🚪 تسجيل الخروج من وضع المطور\n\n` +
+            `اكتب 1 أو 2:`
+          );
+          if (action === '1' && isLive) {
+            await db.collection('stats').doc('control').set({ locked: !isSiteLocked }, { merge: true });
+            toast(!isSiteLocked ? "🔒 تم قفل التسجيل عن الجميع!" : "🔓 تم فتح التسجيل!");
+          } else if (action === '2') {
+            isAdmin = false;
+            sessionStorage.removeItem('od_is_admin');
+            location.reload();
+          }
+        }
+      });
+    }
+    injectAdminDeleteButtons();
+  }, 400);
+});
+
+// 3. حقن أزرار الحذف (X) تلقائياً على كل بطاقة في الصفحة
+function injectAdminDeleteButtons() {
+  if (!isAdmin) return;
+
+  // مراقبة أي بطاقات تظهر في الصفحة وإضافة زر X عليها
+  const observer = new MutationObserver(() => {
+    // بطاقات الأكل في الرئيسية
+    $$('.bring-item').forEach((card, idx) => {
+      if (card.querySelector('.admin-del-btn')) return;
+      const itemData = liveState.bringing[idx];
+      if (!itemData || !itemData.id) return;
+
+      card.style.position = 'relative';
+      const btn = document.createElement('button');
+      btn.className = 'admin-del-btn';
+      btn.innerHTML = '✖';
+      btn.title = 'حذف نهائي';
+      btn.style.cssText = 'position:absolute;top:8px;left:8px;background:#ff4757;color:#fff;border:none;border-radius:50%;width:26px;height:26px;cursor:pointer;font-weight:bold;z-index:10;';
+      
+      btn.onclick = async () => {
+        if (confirm(`حذف "${itemData.name} - ${itemData.item}" نهائياً؟`)) {
+          await db.collection('bringing').doc(itemData.id).delete();
+          if (itemData.deviceId) {
+            await db.collection('visitors').doc(itemData.deviceId).delete().catch(()=>{});
+          }
+          toast("🗑️ تم الحذف بنجاح!");
+        }
+      };
+      card.appendChild(btn);
+    });
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+}
